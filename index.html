@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gestione dei progetti - Easy8 (IT)</title>
+<style>
+  :root{
+    --accent:#2e7d5b;
+    --accent-dark:#1f5c40;
+    --bg:#f7f8f7;
+    --card:#ffffff;
+    --ink:#1b1f1d;
+    --muted:#5b6560;
+    --border:#e1e6e2;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    background:var(--bg);
+    color:var(--ink);
+    line-height:1.6;
+  }
+  header{
+    background:var(--accent);
+    color:#fff;
+    padding:28px 24px;
+  }
+  header .tag{
+    font-size:13px;
+    letter-spacing:.03em;
+    opacity:.85;
+    margin-bottom:4px;
+  }
+  header h1{
+    margin:0;
+    font-size:28px;
+  }
+  .layout{
+    display:grid;
+    grid-template-columns:260px 1fr;
+    max-width:1200px;
+    margin:0 auto;
+    gap:0;
+  }
+  nav{
+    padding:24px 16px;
+    border-right:1px solid var(--border);
+    background:var(--card);
+  }
+  nav h2{
+    font-size:13px;
+    text-transform:uppercase;
+    letter-spacing:.04em;
+    color:var(--muted);
+    margin:0 0 10px 4px;
+  }
+  nav ol{
+    list-style:none;
+    margin:0 0 24px;
+    padding:0;
+    counter-reset:cat;
+  }
+  nav ol li{
+    counter-increment:cat;
+    padding:7px 8px;
+    border-radius:6px;
+    font-size:14px;
+  }
+  nav ol li.current{
+    background:#eaf3ee;
+    color:var(--accent-dark);
+    font-weight:600;
+  }
+  nav ol li::before{
+    content:counter(cat,decimal-leading-zero) ". ";
+    color:var(--muted);
+    font-weight:400;
+  }
+  nav ol li.current::before{color:var(--accent-dark)}
+  main{
+    padding:28px 32px 60px;
+    max-width:880px;
+  }
+  .toc{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:10px;
+    padding:18px 22px;
+    margin-bottom:28px;
+  }
+  .toc h2{margin-top:0;font-size:15px;color:var(--muted);text-transform:uppercase;letter-spacing:.03em}
+  .toc ol{margin:0;padding-left:20px}
+  .toc li{margin-bottom:4px}
+  .toc a{color:var(--accent-dark);text-decoration:none}
+  .toc a:hover{text-decoration:underline}
+  article h2{
+    font-size:22px;
+    margin-top:44px;
+    padding-top:8px;
+    border-top:1px solid var(--border);
+    color:var(--accent-dark);
+  }
+  article h2:first-child{border-top:none;margin-top:0}
+  article h3{
+    font-size:18px;
+    margin-top:30px;
+    color:var(--ink);
+  }
+  article h4{
+    font-size:15px;
+    margin-top:22px;
+    color:var(--accent-dark);
+  }
+  article p{margin:14px 0}
+  article ul, article ol.steps{margin:14px 0;padding-left:24px}
+  article li{margin-bottom:6px}
+  figure{
+    margin:18px 0;
+    text-align:center;
+  }
+  figure img{
+    max-width:100%;
+    border:1px solid var(--border);
+    border-radius:8px;
+    box-shadow:0 1px 4px rgba(0,0,0,.06);
+  }
+  figcaption{
+    font-size:12px;
+    color:var(--muted);
+    margin-top:6px;
+  }
+  table{
+    border-collapse:collapse;
+    width:100%;
+    margin:16px 0;
+    font-size:14px;
+  }
+  table th, table td{
+    border:1px solid var(--border);
+    padding:8px 10px;
+    text-align:left;
+  }
+  table th{background:#eef2ef}
+  .note{
+    background:#fff7e6;
+    border:1px solid #f0d998;
+    border-radius:8px;
+    padding:12px 16px;
+    font-size:14px;
+    margin:16px 0;
+  }
+  .source{
+    margin-top:50px;
+    padding-top:16px;
+    border-top:1px solid var(--border);
+    font-size:13px;
+    color:var(--muted);
+  }
+  .source a{color:var(--muted)}
+  code{
+    background:#eef2ef;
+    padding:1px 5px;
+    border-radius:4px;
+    font-size:.9em;
+  }
+  @media (max-width:800px){
+    .layout{grid-template-columns:1fr}
+    nav{border-right:none;border-bottom:1px solid var(--border)}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="tag">Easy8 &middot; Documentazione &middot; Traduzione italiana (prova)</div>
+  <h1>Gestione dei progetti</h1>
+</header>
+
+<div class="layout">
+
+<nav>
+  <h2>Documentazione</h2>
+  <ol>
+    <li class="current">Gestione dei progetti</li>
+    <li>Strumenti agili</li>
+    <li>Gestione delle risorse</li>
+    <li>Budget di progetto / finanza</li>
+    <li>Strumenti PM esperti</li>
+    <li>Help desk</li>
+    <li>B2B CRM</li>
+    <li>Componenti aggiuntivi</li>
+    <li>Amministrazione avanzata</li>
+    <li>Casi limite</li>
+  </ol>
+  <h2>Articoli di questa categoria</h2>
+  <ol>
+    <li class="current">Gestione dei progetti</li>
+    <li>WBS &ndash; documentazione</li>
+    <li>Filtri 1.0</li>
+    <li>Filtri dinamici</li>
+    <li>Navigazione e menu</li>
+    <li>Monitoraggio delle attivit&agrave;</li>
+    <li>Tipi di attivit&agrave;</li>
+    <li>Monitoraggio del tempo</li>
+    <li>Rapporti di lavoro (timesheet)</li>
+    <li>Dashboard (documentazione completa)</li>
+    <li>Grafici e diagrammi</li>
+    <li>Calendario</li>
+    <li>Mappe mentali</li>
+    <li>Stakeholder</li>
+    <li>Easy Button (pulsanti di azione)</li>
+    <li>Milestone</li>
+    <li>Calendario &ndash; sale riunioni</li>
+    <li>Esportazioni e modelli di esportazione</li>
+    <li>Come usare il feed RSS (link ATOM)</li>
+    <li>Etichette (tag)</li>
+    <li>Strumenti per la gestione dei file</li>
+    <li>WebDAV &ndash; modifica online</li>
+    <li>Struttura organizzativa</li>
+  </ol>
+</nav>
+
+<main>
+
+<div class="toc">
+  <h2>In questo articolo</h2>
+  <ol>
+    <li><a href="#creazione">Creazione di un nuovo progetto</a></li>
+    <li><a href="#membri-ruoli">Appartenenza al progetto e ruoli</a></li>
+    <li><a href="#pianificazione-rapida">Pianificazione rapida del progetto</a></li>
+    <li><a href="#date-modello">Opzione &laquo;Aggiorna le date di attivit&agrave;/milestone/sottoprogetti in base alla data di inizio del progetto&raquo;</a></li>
+    <li><a href="#copia-modello">Copia di un modello in un progetto esistente</a></li>
+    <li><a href="#modifica-multipla">Modifica multipla dei progetti</a></li>
+    <li><a href="#chiusura">Opzioni di chiusura dei progetti</a></li>
+    <li><a href="#pubblici">Progetti pubblici e accesso anonimo</a></li>
+    <li><a href="#statistiche">Come lavorare con le statistiche del progetto</a></li>
+    <li><a href="#notizie">Come usare le notizie del progetto</a></li>
+    <li><a href="#bacheca">Bacheca del progetto</a></li>
+    <li><a href="#notifiche">Notifiche e-mail del progetto e attivit&agrave; complessiva</a></li>
+    <li><a href="#casi-limite">Casi limite</a></li>
+  </ol>
+</div>
+
+<article>
+
+<h2 id="creazione">Creazione di un nuovo progetto</h2>
+<p>Creare un nuovo progetto in Easy8 &egrave; davvero semplice. A questo scopo puoi usare il modello di un altro progetto, risparmiando tempo. Prima per&ograve; vediamo come creare un progetto senza modello. Basta cliccare sul pulsante pi&ugrave; (icona &laquo;+&raquo;) nella barra in alto e scegliere <strong>Progetto</strong>.</p>
+
+<figure>
+  <img src="https://www.easy8.com/EasyRedmine/media/EasyProject/knowledge-base/project-management/create-project.jpg?format=webp&quality=80" alt="Creazione di un nuovo progetto">
+</figure>
+
+<p>Poi inserisci il nome del progetto e indica se &egrave; un sottoprogetto di un progetto esistente. Inserisci la descrizione, l'autore (se non sei tu), se erediter&agrave; i membri (i membri dei progetti padre verranno assegnati automaticamente a questo progetto) e alcune altre opzioni, come indicato sotto. Scegli la valuta del progetto (usata dal modulo Budget). Inoltre puoi scegliere la fase del progetto, i moduli, i tipi di attivit&agrave; e i campi personalizzati da abilitare in questo progetto. Tutto si pu&ograve; modificare in seguito. Alla fine clicca sul pulsante <strong>Crea</strong> in basso.</p>
+<p>Dopo la creazione potrai contrassegnare il progetto come <strong>pubblico</strong> (tutti possono vederlo) e/o come <strong>pianificato</strong> (non verranno inviate e-mail di notifica).</p>
+
+<figure>
+  <img src="https://www.easy8.com/EasyRedmine/media/EasyProject/knowledge-base/project-management/create-project-2.jpg?format=webp&quality=80" alt="Modulo del nuovo progetto">
+</figure>
+
+<p>Quando il progetto &egrave; creato, ti trovi nella pagina delle impostazioni del progetto, dove puoi modificarle in qualsiasi momento. Oltre al menu principale del progetto (moduli) e alle categorie di impostazioni, sulla destra trovi alcune altre opzioni:</p>
+<ul>
+  <li><strong>Archivia:</strong> archivia il progetto per poterlo eventualmente ripristinare in seguito. I progetti archiviati si trovano in Menu globale &gt;&gt; Amministrazione &gt;&gt; Progetti.</li>
+  <li><strong>Chiudi:</strong> chiude il progetto; nessuno pu&ograve; aggiungere attivit&agrave;.</li>
+  <li><strong>Copia:</strong> crea una copia identica del progetto.</li>
+  <li><strong>Nuovo sottoprogetto:</strong> puoi creare direttamente un sottoprogetto.</li>
+  <li><strong>Crea un modello da questo progetto:</strong> se vuoi davvero risparmiare tempo, usa questa funzione. L'intero progetto, comprese tutte le attivit&agrave; come le hai impostate, pu&ograve; essere salvato come modello, da cui creare un nuovo progetto con pochi clic. I modelli di progetto si trovano in Menu globale &gt;&gt; Amministrazione &gt;&gt; Modelli di progetto.</li>
+</ul>
+
+<figure>
+  <img src="https://www.easy8.com/EasyRedmine/media/EasyProject/knowledge-base/project-management/create-project-3.jpg?format=webp&quality=80" alt="Impostazioni del progetto">
+</figure>
+
+<p>Se vuoi creare un nuovo progetto da un modello, clicca sul pulsante &laquo;Nuovo progetto da modello&raquo; nell'elenco dei progetti e scegli il modello desiderato. Con i pulsanti a destra puoi creare un nuovo progetto dal modello, copiare il modello in un progetto esistente, oppure modificarlo o eliminarlo.</p>
+
+<figure>
+  <img src="https://www.easy8.com/EasyRedmine/media/EasyProject/knowledge-base/project-management/project-template.jpg?format=webp&quality=80" alt="Modelli di progetto">
+</figure>
+
+<p>Arrivi alla pagina seguente. Qui puoi modificare a piacere il nome, il sottoprogetto, la data di inizio, l'autore e le opzioni di ereditariet&agrave; dei membri. Poi basta cliccare su <strong>Crea</strong>. Se devi modificare pi&ugrave; opzioni di quelle disponibili qui, crea prima il progetto e poi modificale nelle impostazioni del progetto, come spiegato sopra.</p>
+
+<figure>
+  <img src="https://www.easy8.com/EasyRedmine/media/EasyProject/knowledge-base/project-management/project-template-2.jpg?format=webp&quality=80" alt="Nuovo progetto da modello">
+</figure>
+
+<h2 id="membri-ruoli">Appartenenza al progetto e ruoli</h2>
+<p>Quando un amministratore o un utente con i permessi necessari crea un nuovo progetto o sottoprogetto, il suo ruolo nel progetto viene determinato come negli esempi seguenti. Se non sei amministratore, devi avere il permesso di creare progetti e/o sottoprogetti, che si imposta in Menu globale &gt;&gt; Amministrazione &gt;&gt; Ruoli e permessi, come mostrato sotto.</p>
+
+<figure>
+  <img src="https://www.easy8.com/EasyRedmine/media/EasyProject/knowledge-base/project-management/project-permissions.jpg?format=webp&quality=80" alt="Permessi di progetto">
+</figure>
+<figure>
+  <img src="https://www.easy8.com/EasyRedmine/media/EasyProject/knowledge-base/project-management/permissions-global.jpg?format=webp&quality=80" alt="Permessi globali">
+</figure>
+
+<h3>Creazione di un nuovo progetto &ndash; ruoli predefiniti</h3>
+<p>Quando crei semplicemente un nuovo progetto con il pulsante &laquo;Nuovo progetto&raquo;, il ruolo dell'autore viene preso prima di tutto dalle impostazioni del suo tipo di utente (Amministrazione &gt;&gt; Tipi di utente &gt;&gt; Ruolo predefinito).</p>
+
+<figure>
+  <img src="https://www.easy8.com/EasyRedmine/media/EasyProject/knowledge-base/project-management/default-role.jpg?format=webp&quality=80" alt="Ruolo predefinito">
+</figure>
+
+<p>Se non &egrave; scelto nessun ruolo predefinito, si usa l'impostazione globale: Menu globale &gt;&gt; Amministrazione &gt;&gt; Impostazioni &gt;&gt; Progetti &ndash; Ruolo assegnato all'utente che crea un progetto / Ruolo assegnato all'utente che crea un sottoprogetto. Come vedi, si possono distinguere i ruoli predefiniti a seconda che si crei un progetto o un sottoprogetto. Nel menu a tendina sono disponibili tutti i ruoli utente esistenti.</p>
+
+<figure>
+  <img src="https://www.easy8.com/EasyRedmine/media/EasyProject/knowledge-base/project-management/settings-project.jpg?format=webp&quality=80" alt="Impostazioni Progetti 1">
+</figure>
+<figure>
+  <img src="https://www.easy8.com/EasyRedmine/media/EasyProject/knowledge-base/project-management/settings-project-2.jpg?format=webp&quality=80" alt="Impostazioni Progetti 2">
+</figure>
+
+<p>L'appartenenza di un utente al progetto, cos&igrave; come il ruolo del membro, pu&ograve; essere cambiata in seguito dall'amministratore in Impostazioni del progetto &gt;&gt; Membri.</p>
+
+<figure>
+  <img src="https://www.easy8.com/EasyRedmine/media/EasyProject/knowledge-base/project-management/members.jpg?format=webp&quality=80" alt="Membri">
+</figure>
+
+<h4>Creazione di un progetto da un modello in cui ho un ruolo diverso da quello predefinito</h4>
+<p>Quando crei un progetto da un modello in cui hai un ruolo diverso da quello predefinito, ricevi il ruolo del modello, non quello predefinito. Il ruolo nel modello &egrave; quello che avevi nel progetto quando &egrave; stato trasformato in modello.</p>
+
+<h4>Creazione di un progetto da un modello di cui non sono membro</h4>
+<p>Una logica simile vale quando crei un progetto da un modello di cui non sei membro: quindi non sei membro nemmeno del progetto creato da quel modello. Ci&ograve; significa che non puoi usare nessuno dei tuoi permessi di progetto in un progetto di cui non sei membro.</p>
+
+<h4>Nuovo sottoprogetto con membri ereditati, con un ruolo diverso da quello predefinito nel progetto padre</h4>
+<p>Se crei un nuovo sottoprogetto con membri ereditati e hai un ruolo diverso da quello predefinito nel progetto padre, anche il tuo ruolo attuale viene ereditato e resta quindi uguale sia nel progetto padre sia nel sottoprogetto.</p>
+
+<h4>Nuovo sottoprogetto senza membri ereditati, senza essere membro del progetto padre</h4>
+<p>Questo &egrave; una specie di caso ibrido. Se non sei membro del progetto padre, non vieni ereditato nel sottoprogetto. Tuttavia, poich&eacute; crei un nuovo progetto, ricevi il ruolo predefinito secondo l'impostazione globale (vedi sopra).</p>
+
+<h4>Nuovo sottoprogetto senza membri ereditati</h4>
+<p>In questo caso ricevi solo il ruolo predefinito secondo l'impostazione globale attuale (vedi sopra).</p>
+
+<h4>Struttura per reparti vs. struttura organizzativa di progetto</h4>
+<p>Nella struttura organizzativa per reparti l'utente A lavora sempre, per esempio, come contabile. Nella struttura organizzativa di progetto l'utente A &egrave; project manager (ruolo) nel Progetto 1 e allo stesso tempo pu&ograve; essere membro del team (ruolo) nel Progetto 2. Per esempio:</p>
+
+<table>
+  <tr><th>Progetto 1</th><th>Progetto 2</th><th>Progetto 3</th></tr>
+  <tr><td>Project manager (ruolo)</td><td>Membro del team (ruolo)</td><td>Non membro (ruolo)</td></tr>
+</table>
+
+<p>Lo stesso utente ha permessi diversi nel Progetto 1 e nel Progetto 2. Il Progetto 3 non lo vede, perch&eacute; non ne &egrave; membro (tecnicamente gli &egrave; assegnato il ruolo Non membro, per il quale si consiglia vivamente di non dare alcun permesso: tutte le caselle del ruolo Non membro restano deselezionate). Di conseguenza l'utente A pu&ograve; fare e vedere cose diverse nel Progetto 1 e nel Progetto 2. L'applicazione usa questa logica.</p>
+<p>Le uniche eccezioni a questa regola sono i progetti pubblici e gli amministratori (naturalmente l'amministratore vede tutti i progetti, che ne sia membro o no).</p>
+
+<h2 id="pianificazione-rapida">Pianificazione rapida del progetto</h2>
+<p>Con questo modulo risparmi molto tempo! La pianificazione rapida del progetto fa parte del pacchetto base di Easy8, non serve nessun plugin. Deve essere attivata nelle impostazioni del progetto, nella scheda Moduli.</p>
+
+<figure>
+  <img src="https://www.easy8.com/EasyRedmine/media/EasyProject/knowledge-base/project-management/quick-planning-1.jpg?format=webp&quality=80" alt="Pianificazione rapida 1">
+</figure>
+
+<p>Per attivare la pianificazione rapida del progetto, clicca sul pulsante verde a destra.</p>
+
+<figure>
+  <img src="https://www.easy8.com/EasyRedmine/media/EasyProject/knowledge-base/project-management/quick-planning-2.jpg?format=webp&quality=80" alt="Pianificazione rapida 2">
+</figure>
+
+<p>Puoi aggiungere o eliminare rapidamente le attivit&agrave;, mantenendo una visione perfetta di quelle gi&agrave; create. Per aggiungere un'attivit&agrave;, basta compilare il campo in alto.</p>
+
+<figure>
+  <img src="https://www.easy8.com/EasyRedmine/media/EasyProject/knowledge-base/project-management/quick-planning-3.jpg?format=webp&quality=80" alt="Pianificazione rapida 3">
+</figure>
+
+<p>Attenzione: ogni volta che crei una nuova attivit&agrave;, devono essere compilati tutti i campi personalizzati e standard obbligatori, anche nella pianificazione rapida. Se non sono compilati, apparir&agrave; un messaggio di errore. Presta particolare attenzione quando &egrave; attiva l'opzione &laquo;L'attivit&agrave; &egrave; preselezionata alla creazione dell'attivit&agrave;&raquo; in Impostazioni del progetto &gt;&gt; Attivit&agrave; (monitoraggio del tempo), come mostrato sotto. In questo caso il campo attivit&agrave; &egrave; sempre obbligatorio quando si crea una nuova attivit&agrave;.</p>
+
+<figure>
+  <img src="https://www.easy8.com/EasyRedmine/media/EasyProject/knowledge-base/project-management/activities.jpg?format=webp&quality=80" alt="Attivit&agrave;">
+</figure>
+
+<p>Per scegliere quali colonne sono visibili e obbligatorie nella pianificazione rapida, vai in Impostazioni del progetto &gt;&gt; Pianificazione rapida e seleziona i campi da includere. Si consiglia di scegliere solo poche colonne, affinch&eacute; il processo resti rapido e semplice.</p>
+
+<figure>
+  <img src="https://www.easy8.com/EasyRedmine/media/EasyProject/knowledge-base/project-management/quick-planning-fields.jpg?format=webp&quality=80" alt="Campi della pianificazione rapida">
+</figure>
+
+<h2 id="date-modello">Opzione &laquo;Aggiorna le date di attivit&agrave;/milestone/sottoprogetti in base alla data di inizio del progetto&raquo;</h2>
+
+<figure>
+  <img src="https://www.easy8.com/EasyRedmine/media/EasyProject/knowledge-base/project-management/project-template-5.jpg?format=webp&quality=80" alt="Opzione date dal modello">
+</figure>
+
+<p>Se, creando un nuovo progetto da un modello, scegli l'opzione &laquo;Aggiorna le date di inizio/fine di attivit&agrave;/milestone/sottoprogetti in base alla data di inizio del progetto&raquo;, &egrave; importante che il progetto abbia una data di inizio e un termine di completamento definiti (i campi devono contenere date) OPPURE che data di inizio e termine siano calcolati dalle attivit&agrave; (Amministrazione &gt;&gt; Impostazioni &gt;&gt; Progetti). Si consiglia che anche tutte le attivit&agrave; del modello di progetto abbiano una data di inizio e un termine di completamento, specialmente nel secondo caso.</p>
+<p>Attenzione: il modello pu&ograve; perdere la data di inizio e il termine di completamento se l'impostazione della data di inizio/fine del progetto viene cambiata in Amministrazione. Esempio: viene prima selezionata l'opzione &laquo;Calcola data di inizio/fine del progetto dalle attivit&agrave;&raquo; e i modelli di progetto vengono salvati. In seguito tale opzione viene disattivata. Questo porta a una situazione in cui la data di inizio e il termine di completamento del progetto mancano nel modello.</p>
+
+<p>Ulteriore spiegazione del comportamento di &laquo;Aggiorna le date di inizio/fine di attivit&agrave;/milestone/sottoprogetti in base alla data di inizio del progetto&raquo;:</p>
+<p>Questa casella di controllo:</p>
+<ul>
+  <li>calcola la differenza tra la data di inizio originale del progetto nel modello e la data di inizio impostata manualmente/precompilata nel modulo di creazione del nuovo progetto dal modello</li>
+  <li>in base a questa differenza vengono spostati tutti i termini rilevanti (ad es. milestone, data di inizio/fine delle attivit&agrave;, data di creazione dell'attivit&agrave;)</li>
+</ul>
+
+<div class="note">
+  <strong>Esempio:</strong><br>
+  Data di inizio del progetto nel modello: 1&deg; gennaio<br>
+  Data di inizio del progetto creato dal modello: impostata al 1&deg; maggio<br>
+  Un'attivit&agrave; nel modello inizia il: 1&deg; febbraio<br>
+  La stessa attivit&agrave; nel nuovo progetto dal modello inizia il: 1&deg; giugno
+</div>
+
+<p>Questo significa che, se nel modello di progetto non &egrave; specificata una data di inizio, la data di inizio del progetto non si sposter&agrave; in base alla data di inizio che imposti per il nuovo progetto dal modello, come invece ti potresti aspettare.</p>
+
+<p><strong>Raccomandazione per impostare le date nel modello di progetto, basata sull'esperienza dei consulenti:</strong><br>
+A volte i project manager tendono a creare nel modello di progetto tutte le possibili relazioni tra le attivit&agrave;, con l'obiettivo di ottenere la copia pi&ugrave; fedele possibile della realt&agrave;. Tuttavia si consiglia di non creare nel modello troppe relazioni tra le attivit&agrave;, anche se possono sembrare tutte logiche. &Egrave; meglio attenersi solo a quelle essenziali. Innanzitutto, la visualizzazione del Gantt del progetto risulterebbe poco chiara. In secondo luogo, pu&ograve; causare problemi nello spostamento delle attivit&agrave; nel Gantt di un progetto reale.</p>
+
+<h2 id="copia-modello">Copia di un modello in un progetto esistente</h2>
+<p>Esiste la possibilit&agrave; di copiare un modello di progetto in uno qualsiasi dei progetti esistenti. Questa opzione copia e trasferisce gli stessi dati dell'opzione &laquo;Crea da modello&raquo;, tranne le impostazioni del progetto. Per esempio, tutti i widget modificabili sulla bacheca del progetto verranno sovrascritti, cos&igrave; come tutti i dati direttamente collegati al progetto o ai suoi moduli. Inoltre, tutti i dati (come attivit&agrave;, registrazioni di tempo, attivit&agrave; di fatturazione, finanza&hellip;) presenti nel modello di progetto verranno aggiunti al progetto di destinazione (nessun dato esistente nel progetto di destinazione verr&agrave; eliminato). Per iniziare il processo vai in Menu globale &gt;&gt; Amministrazione &gt;&gt; Modelli di progetto. Nell'elenco dei modelli, clicca con il tasto destro sul modello desiderato e poi su &laquo;Copia nel progetto&raquo;, come mostrato nella schermata sotto.</p>
+
+<figure>
+  <img src="https://www.easy8.com/EasyRedmine/media/EasyProject/knowledge-base/project-management/project-template-3.jpg?format=webp&quality=80" alt="Copia modello nel progetto">
+</figure>
+
+<p>Apparir&agrave; un modulo da compilare. Il modello di progetto &egrave; gi&agrave; selezionato, ma non ancora il progetto di destinazione: sceglilo dal menu a tendina. Imposta la data di inizio per il progetto (precompilata con la data odierna). C'&egrave; una casella di controllo &laquo;Aggiorna le date di inizio di attivit&agrave;/milestone/sottoprogetti in base alla data di inizio del progetto&raquo;, che si applica solo ad attivit&agrave;, milestone e sottoprogetti, a nient'altro. La casella successiva cambia di conseguenza le date di inizio delle attivit&agrave;. Inoltre c'&egrave; la possibilit&agrave; di cambiare l'autore su tutte le attivit&agrave; selezionandolo dal menu a tendina. &laquo;Eredita impostazioni attivit&agrave;&raquo; e &laquo;Eredita impostazioni finanziarie&raquo; significano che il progetto di destinazione erediter&agrave; questi dati dal progetto padre (se ne ha uno). Una volta impostato tutto correttamente, basta cliccare sul pulsante verde &laquo;Copia nel progetto&raquo;.</p>
+
+<figure>
+  <img src="https://www.easy8.com/EasyRedmine/media/EasyProject/knowledge-base/project-management/project-template-4.jpg?format=webp&quality=80" alt="Modulo copia nel progetto">
+</figure>
+
+<p>Per riassumere come funziona:</p>
+<ul>
+  <li><strong>Completamente sovrascritto dal modello:</strong> dashboard del progetto</li>
+  <li><strong>Impostazioni modificate:</strong> i commenti alle attivit&agrave; sono privati per impostazione predefinita, e &laquo;Consenti copia dei commenti alle attivit&agrave; all'attivit&agrave; padre&raquo;</li>
+  <li><strong>Dati creati ex novo:</strong> filtri salvati, wiki, milestone, categorie di attivit&agrave;, attivit&agrave;, membri, documenti, tempo impiegato, notizie, stato del progetto, bacheca personalizzata del progetto (widget), calcoli, checklist, contatti, conoscenza, budget, tariffe prioritarie di budget e casi di test.</li>
+</ul>
+<p>Tutti i dati esistenti di questi tipi nel progetto rimangono conservati.</p>
+
+<h2 id="modifica-multipla">Modifica multipla dei progetti</h2>
+<p>Nell'elenco dei progetti usa CTRL + clic sinistro per selezionare pi&ugrave; progetti. Poi clicca con il tasto destro per aprire il menu contestuale. Qui puoi effettuare una modifica che si applicher&agrave; a tutti i progetti selezionati contemporaneamente, ad esempio archiviare/chiudere i progetti o aggiungere/rimuovere moduli.</p>
+
+<figure>
+  <img src="https://www.easy8.com/EasyRedmine/media/EasyProject/knowledge-base/project-management/bulk-edit-of-projects.jpg?format=webp&quality=80" alt="Modifica multipla dei progetti">
+</figure>
+
+<h2 id="chiusura">Opzioni di chiusura dei progetti</h2>
+<p>A progetto completato hai a disposizione le seguenti opzioni nel menu contestuale di qualsiasi progetto, sotto Amministrazione &gt;&gt; Progetti:</p>
+
+<h3>1) Chiudere il progetto</h3>
+<p>Un progetto chiuso &egrave; di sola lettura: nessuno pu&ograve; modificarlo. Solo chi ha il permesso &laquo;Chiudere / riaprire il progetto&raquo; pu&ograve; riaprirlo. Il progetto resta visibile nell'elenco dei progetti del menu (per tutti i suoi ex membri). I report sui timesheet continuano a includere il tempo speso su questo progetto. <strong>Quando usare questa opzione?</strong> Quando hai bisogno di accedere facilmente al progetto per le lezioni apprese, o per i report sui timesheet.</p>
+
+<h3>2) Archiviare il progetto</h3>
+<p>Un progetto archiviato &egrave; accessibile solo all'amministratore, che pu&ograve; dearchiviarlo di nuovo. Il progetto non &egrave; visibile nell'elenco dei progetti, ma lo si trova in Amministrazione &gt;&gt; Progetti &ndash; filtro: Archiviati. Su questo progetto si vedono solo le registrazioni di tempo; ogni altra informazione &egrave; nascosta. <strong>Quando usare questa opzione?</strong> Per un progetto a cui non ti serve pi&ugrave; accedere, ma di cui non vuoi perdere completamente i dati.</p>
+
+<h3>Come eliminare un progetto</h3>
+<p>Attenzione: l'eliminazione di un progetto &egrave; un processo irreversibile e non pu&ograve; pi&ugrave; essere annullato n&eacute; ripristinato! Solo gli amministratori hanno il potere di eliminare un progetto.</p>
+<p>Per eliminare un progetto, clicca con il tasto destro su di esso in Amministrazione &gt;&gt; Progetti e segui le istruzioni (il nome del progetto deve corrispondere esattamente al nome, spazi inclusi).</p>
+
+<figure>
+  <img src="https://www.easy8.com/EasyRedmine/media/EasyProject/knowledge-base/deletionproject.png?format=webp&quality=80" alt="Eliminazione del progetto">
+</figure>
+
+<h2 id="pubblici">Progetti pubblici e accesso anonimo</h2>
+
+<h3>Cosa sono i progetti pubblici</h3>
+<p>I progetti pubblici sono visibili a tutti gli utenti del sistema: non &egrave; necessario essere membri del progetto per vederlo e accedervi. Se il tuo sistema Easy8 non richiede l'accesso degli utenti, questo progetto &egrave; visibile anche ai visitatori non autenticati &ndash; utenti anonimi.</p>
+<p>L'accesso anonimo pu&ograve; essere utile se vuoi permettere alle persone di accedere senza accesso a determinate informazioni nel tuo sistema. Ti consigliamo di verificare che le informazioni a cui dai accesso non siano sensibili. Chiunque abbia il link all'applicazione avr&agrave; accesso a queste informazioni.</p>
+
+<h3>Come impostare un progetto come pubblico</h3>
+<ul>
+  <li>Vai nel progetto specifico a cui vuoi concedere l'accesso. Apri le impostazioni del progetto e contrassegnalo come pubblico.</li>
+  <li>Invia il link al tuo progetto a una persona, che potr&agrave; vederlo cos&igrave;, senza bisogno di accedere.</li>
+</ul>
+
+<h3>Come abilitare l'accesso anonimo</h3>
+<p>Vai in Amministrazione &gt;&gt; Impostazioni &gt;&gt; Autenticazione. Qui trova il campo &laquo;Autenticazione richiesta&raquo; e assicurati che non sia selezionato.</p>
+
+<figure>
+  <img src="https://www.easy8.com/EasyRedmine/media/EasyProject/knowledge-base/anonymous-access/authentication.jpg?format=webp&quality=80" alt="Autenticazione">
+</figure>
+
+<h3>Impostazione dei permessi per gli utenti anonimi</h3>
+<p>Vai in Amministrazione &gt;&gt; Ruoli e permessi e trova il ruolo Anonimo.</p>
+
+<figure>
+  <img src="https://www.easy8.com/EasyRedmine/media/EasyProject/knowledge-base/anonymous-access/anonymous-permissions.jpg?format=webp&quality=80" alt="Permessi anonimi">
+</figure>
+
+<p>Nei ruoli verifica cosa vuoi che l'utente anonimo possa fare &ndash; di solito dovrebbe vedere progetti e attivit&agrave; (vedr&agrave; solo i progetti pubblici e le attivit&agrave; pubbliche, e in esse solo i commenti e gli aggiornamenti pubblici).</p>
+
+<h3>Come impostare la dashboard per un utente anonimo</h3>
+<p>Si pu&ograve; fare come per qualsiasi altro profilo utente, tramite la scheda &laquo;La mia dashboard&raquo;. Prima devi trovare l'utente in questione:</p>
+<ul>
+  <li>Vai in Amministrazione &gt;&gt; Utenti</li>
+  <li>Apri i filtri e aggiungi: Stato non attivo, Cognome &egrave; Anonimo</li>
+  <li>Modifica l'utente che compare nei risultati.</li>
+  <li>Apri la scheda &laquo;La mia dashboard&raquo;</li>
+  <li>Imposta la dashboard come preferisci.</li>
+</ul>
+<p>Puoi inoltre modificare il menu a sinistra dell'utente assegnandogli uno specifico Tipo di utente nella modifica dell'utente. Trovi maggiori informazioni sulla gestione dei tipi di utente nell'articolo: Tipi di utente.</p>
+
+<h2 id="statistiche">Come lavorare con le statistiche del progetto</h2>
+<p>Se vuoi avere ancora pi&ugrave; controllo sui tuoi progetti, esistono le Statistiche del progetto. Sulla dashboard del progetto puoi impostare un pannello con alcune statistiche di base.</p>
+
+<figure>
+  <img src="https://www.easy8.com/EasyRedmine/media/EasyProject/knowledge-base/project-management/statistics1.jpg?format=webp&quality=80" alt="Statistiche 1">
+</figure>
+
+<p>Per vedere questo pannello devi prima trovare il pulsante Personalizza, di solito situato in basso a sinistra della dashboard del progetto. Nella personalizzazione trovi una serie di campi tra cui scegliere cosa vedere. Le opzioni sono suddivise in categorie per trovarle pi&ugrave; facilmente.</p>
+
+<figure>
+  <img src="https://www.easy8.com/EasyRedmine/media/EasyProject/knowledge-base/project-management/project-card-widget.jpg?format=webp&quality=80" alt="Widget scheda progetto">
+</figure>
+
+<p>Poi basta cliccare sul pulsante &laquo;Salva pagina e torna indietro&raquo; in alto a sinistra. Vedrai un pannello laterale con tutte le informazioni di base sul progetto. Vediamo cosa contiene questo pannello.</p>
+
+<figure>
+  <img src="https://www.easy8.com/EasyRedmine/media/EasyProject/knowledge-base/project-management/project-card-detail.jpg?format=webp&quality=80" alt="Dettaglio scheda progetto">
+</figure>
+
+<ul>
+  <li><strong>Termine, tempo stimato e tempo impiegato</strong> &ndash; descrizione in un altro articolo.</li>
+  <li><strong>Indicatore</strong> &ndash; grazie a esso puoi vedere se in questo progetto ci sono attivit&agrave; in ritardo. Se sono completate in anticipo, l'indicatore diventa arancione. Se tutto procede secondo i piani, sar&agrave; verde, come qui. Se il progetto supera il proprio termine, l'indicatore diventa rosso. Se crei il progetto come pianificato, l'indicatore sar&agrave; sempre verde, indipendentemente dalle circostanze.</li>
+  <li><strong>Attivit&agrave; complessiva</strong> &ndash; vedrai tutte le attivit&agrave; svolte in questo progetto in un unico posto.</li>
+</ul>
+
+<h3>Completamento del progetto (percentuale di completamento)</h3>
+<p>Per vedere il completamento del progetto (% di completamento) nella dashboard di un progetto specifico, devi prima aggiungere &laquo;Gestione progetto&raquo; tramite il pulsante &laquo;Modifica questa pagina&raquo; sulla dashboard del progetto.</p>
+
+<figure>
+  <img src="https://www.easy8.com/EasyRedmine/media/EasyProject/knowledge-base/project-card.jpg?format=webp&quality=80" alt="Scheda progetto">
+</figure>
+
+<p>Una volta aggiunta, clicca sul pulsante verde &laquo;Salva pagina e torna indietro&raquo;. &laquo;Gestione progetto&raquo; apparir&agrave; poi nel pannello laterale della dashboard del progetto, come mostrato sotto.</p>
+
+<figure>
+  <img src="https://www.easy8.com/EasyRedmine/media/EasyProject/knowledge-base/project-card-result.jpg?format=webp&quality=80" alt="Risultato scheda progetto">
+</figure>
+
+<p>La percentuale di completamento del progetto pu&ograve; essere calcolata con 3 metodi diversi, come mostrato sotto. Puoi sceglierne uno in Menu globale &gt;&gt; Amministrazione &gt;&gt; Impostazioni &gt;&gt; Progetti &ndash; Formula per il calcolo del completamento del progetto.</p>
+
+<figure>
+  <img src="https://www.easy8.com/EasyRedmine/media/EasyProject/knowledge-base/project-calculation-formula.jpg?format=webp&quality=80" alt="Formula di calcolo del progetto">
+</figure>
+
+<p>Esistono altre impostazioni e situazioni che possono influenzare la percentuale finale di completamento del progetto, di cui dovresti essere a conoscenza:</p>
+<ul>
+  <li>Un progetto senza attivit&agrave; &egrave; considerato completato al 100%. Questo pu&ograve; influenzare il progetto principale se hai sottoprogetti vuoti.</li>
+  <li>La % di completamento del progetto nella Panoramica progetti e nel Gantt globale non include i sottoprogetti.</li>
+  <li>La combinazione dell'uso dello stato dell'attivit&agrave; per la % di completamento dell'attivit&agrave; e la successiva impostazione della % di completamento del progetto in base alla % di completamento dell'attivit&agrave; &egrave; influenzata dal pulsante &laquo;Aggiorna rapporto di completamento dell'attivit&agrave;&raquo;, che trovi in Impostazioni &gt;&gt; Stati delle attivit&agrave;. Se questo pulsante non viene usato, la % di completamento non viene calcolata correttamente.</li>
+</ul>
+
+<h2 id="notizie">Come usare le notizie del progetto</h2>
+<p>&Egrave; essenziale che tutte le modifiche importanti apportate a un progetto siano accompagnate da comunicati ufficiali da parte dei proprietari del progetto. Per questo Easy8 non sarebbe una buona soluzione per ospitare progetti senza il modulo Notizie. Quando &egrave; abilitato, il modulo Notizie aggiunge al menu del progetto la scheda Notizie, come mostrato in questa schermata.</p>
+
+<figure>
+  <img src="https://www.easy8.com/EasyRedmine/media/EasyProject/knowledge-base/project-management/proj-news.jpg?format=webp&quality=80" alt="Notizie del progetto">
+</figure>
+
+<p>In questa scheda puoi vedere l'elenco di tutte le notizie del progetto. Per iscriverti a queste notizie, puoi cliccare sul link Segui in alto a destra. Puoi anche iscriverti alle notizie del progetto usando il link Atom e il tuo lettore di feed preferito.</p>
+
+<figure>
+  <img src="https://www.easy8.com/EasyRedmine/media/EasyProject/knowledge-base/project-management/add-news.jpg?format=webp&quality=80" alt="Aggiungi notizie">
+</figure>
+
+<p>Se hai il permesso Gestire notizie, nel menu contestuale del widget Notizie apparir&agrave; anche il link Aggiungi notizie.</p>
+
+<figure>
+  <img src="https://www.easy8.com/EasyRedmine/media/EasyProject/knowledge-base/project-management/news-permissions.jpg?format=webp&quality=80" alt="Permessi notizie">
+</figure>
+<figure>
+  <img src="https://www.easy8.com/EasyRedmine/media/EasyProject/knowledge-base/project-management/add-news-from-widget.jpg?format=webp&quality=80" alt="Aggiungi notizie dal widget">
+</figure>
+
+<p>Cliccando su questo link apparir&agrave; il seguente modulo sopra l'elenco delle notizie. Come puoi vedere, la descrizione della notizia ha una normale barra degli strumenti dell'editor HTML.</p>
+<p>Se clicchi sul titolo di una notizia, verrai reindirizzato alla pagina della notizia, mostrata in questa schermata. Se hai il permesso Commentare notizie, in questa pagina apparir&agrave; il link Aggiungi commento. Cliccando su questo link si apre un modulo con una sola area di testo, che supporta anche la formattazione del testo ricco. Con l'icona del cestino a destra del commento, gli utenti con il permesso adeguato possono eliminare il commento. Se sei interessato a ricevere notifiche sui nuovi commenti nelle notizie, puoi cliccare sul link Segui nel menu contestuale della pagina della notizia (il link si trasformer&agrave; poi in Smetti di seguire). Se sei l'autore della notizia, il monitoraggio sar&agrave; attivato automaticamente per te. Gli altri link in questo menu si possono usare per modificare ed eliminare le notizie.</p>
+
+<figure>
+  <img src="https://www.easy8.com/EasyRedmine/media/EasyProject/knowledge-base/project-management/news-detail-comment.jpg?format=webp&quality=80" alt="Dettaglio commento notizia">
+</figure>
+
+<h2 id="bacheca">Bacheca del progetto</h2>
+<p>Prima di poter usare la bacheca, devi aggiungere il widget alla tua homepage o alla pagina panoramica del progetto. Per farlo, vai alla pagina corrispondente e clicca sul pulsante &laquo;Personalizza questa pagina&raquo; in basso. Nel passaggio successivo scegli il widget Bacheca dall'elenco dei widget disponibili.</p>
+
+<figure>
+  <img src="https://www.easy8.com/EasyRedmine/media/knowledge-base/project-management/noticeboard.jpg?format=webp&quality=80" alt="Widget bacheca">
+</figure>
+
+<p>Ecco come appare il widget della bacheca. Come mostrato nell'immagine sotto, puoi aggiungere qualsiasi informazione importante che dovrebbe essere disponibile a chiunque apra il progetto. Terminate le modifiche, clicca sul pulsante &laquo;Salva pagina e torna indietro&raquo; e troverai la bacheca nella tua pagina personalizzata, con le modifiche apportate.</p>
+
+<figure>
+  <img src="https://www.easy8.com/EasyRedmine/media/knowledge-base/project-management/noticeboard-text.jpg?format=webp&quality=80" alt="Testo bacheca">
+</figure>
+
+<h2 id="notifiche">Notifiche e-mail del progetto e attivit&agrave; complessiva</h2>
+
+<h3>Impostazione delle notifiche e-mail e dell'attivit&agrave; complessiva del progetto</h3>
+<p>Puoi avere il controllo sulle notifiche che ti vengono inviate. Per impostare le notifiche predefinite, vai in Amministrazione &gt;&gt; Impostazioni &gt;&gt; Notifiche e-mail. Qui puoi impostare &laquo;Invia e-mail dall'indirizzo&raquo;. Questo indirizzo non deve esistere realmente: qualsiasi cosa inserisci apparir&agrave; come mittente dell'e-mail. Assicurati per&ograve; che abbia il formato e-mail corretto: qualcuno@qualcosa.com. Se preferisci le notifiche e-mail in formato testo semplice invece delle normali e-mail in formato HTML, seleziona la casella &laquo;solo testo semplice (non HTML)&raquo;.</p>
+
+<figure>
+  <img src="https://www.easy8.com/EasyRedmine/media/EasyProject/knowledge-base/notifications/notifications.jpg?format=webp&quality=80" alt="Notifiche">
+</figure>
+
+<p>Scegli le azioni per cui devono essere inviate notifiche e-mail.</p>
+
+<figure>
+  <img src="https://www.easy8.com/EasyRedmine/media/EasyProject/knowledge-base/notifications/notifications-select-actions.jpg?format=webp&quality=80" alt="Selezione azioni notifiche">
+</figure>
+
+<p>Puoi anche modificare leggermente l'e-mail aggiungendo un'intestazione e un piè di pagina.</p>
+
+<figure>
+  <img src="https://www.easy8.com/EasyRedmine/media/EasyProject/knowledge-base/notifications/notifications-header-footer.jpg?format=webp&quality=80" alt="Intestazione e piè di pagina">
+</figure>
+
+<p>L'utente pu&ograve; anche modificare le proprie impostazioni di notifica sul proprio profilo utente, se ha il permesso di modificare il proprio profilo. (Per i dettagli vedi la sezione seguente Notifiche e-mail dell'utente)</p>
+
+<h3>Eventi predefiniti per l'attivit&agrave; complessiva del progetto</h3>
+<p>Per configurare quali tipi di attivit&agrave; devono essere mostrati per impostazione predefinita nella vista &laquo;Attivit&agrave; del progetto&raquo;, vai in Amministrazione &gt;&gt; Impostazioni &gt;&gt; Progetti &ndash; Eventi predefiniti per le attivit&agrave; globali. Qui seleziona i tipi di attivit&agrave; desiderati e salvali.</p>
+
+<figure>
+  <img src="https://www.easy8.com/EasyRedmine/media/EasyProject/knowledge-base/notifications/settings-projects-default.jpg?format=webp&quality=80" alt="Impostazioni predefinite progetti">
+</figure>
+
+<p>Per vedere la vista &laquo;Attivit&agrave; del progetto&raquo;, vai alla pagina principale del progetto e clicca sul pulsante &laquo;Attivit&agrave; del progetto&raquo; nel pannello laterale.</p>
+
+<figure>
+  <img src="https://www.easy8.com/EasyRedmine/media/EasyProject/knowledge-base/notifications/overall-activity.jpg?format=webp&quality=80" alt="Attivit&agrave; complessiva">
+</figure>
+
+<p>I tipi di attivit&agrave; sono preselezionati secondo le tue impostazioni predefinite, ma puoi sempre sovrascriverle manualmente per un progetto specifico.</p>
+
+<figure>
+  <img src="https://www.easy8.com/EasyRedmine/media/EasyProject/knowledge-base/notifications/overall-activity-detail.jpg?format=webp&quality=80" alt="Dettaglio attivit&agrave; complessiva">
+</figure>
+
+<h3>Notifiche e-mail dell'utente</h3>
+<p>In questa sezione trovi cosa pu&ograve; fare ogni impostazione e quali notifiche riceverai. Puoi specificare gli eventi di cui vuoi essere informato tramite questa impostazione predefinita in Amministrazione &gt;&gt; Impostazioni &gt;&gt; Notifiche e-mail.</p>
+
+<figure>
+  <img src="https://www.easy8.com/EasyRedmine/media/EasyProject/knowledge-base/notifications/notifications.jpg?format=webp&quality=80" alt="Notifiche utente">
+</figure>
+
+<ul>
+  <li><strong>Per qualsiasi evento in tutti i miei progetti</strong> &ndash; riceverai notifiche per ogni evento che accade in tutti i tuoi progetti.</li>
+  <li><strong>Per qualsiasi evento solo nei progetti selezionati</strong> &ndash; come la prima opzione, ma puoi scegliere il progetto specifico per cui vuoi ricevere queste notifiche. Per i progetti non selezionati riceverai notifiche solo su ci&ograve; che segui o a cui partecipi (es. attivit&agrave; di cui sei autore, responsabile o collaboratore).</li>
+  <li><strong>Cose a cui sono assegnato, collaboratore o autore</strong> &ndash; riceverai notifiche solo sulle attivit&agrave; a cui sei assegnato, collaboratore o autore.</li>
+  <li><strong>Solo per cose a cui sono assegnato</strong> &ndash; riceverai notifiche solo sulle attivit&agrave; a cui sei assegnato.</li>
+  <li><strong>Solo per cose di cui sono autore</strong> &ndash; riceverai notifiche solo sulle attivit&agrave; di cui sei autore.</li>
+  <li><strong>Nessun evento</strong> &ndash; non riceverai alcuna notifica.</li>
+</ul>
+
+<h3>Impostazioni sul profilo utente</h3>
+<p>L'impostazione per un utente specifico pu&ograve; sovrascrivere quella predefinita. Per farlo, vai nella modifica del profilo utente.</p>
+
+<figure>
+  <img src="https://www.easy8.com/EasyRedmine/media/EasyProject/knowledge-base/notifications/notifications2.jpg?format=webp&quality=80" alt="Notifiche profilo utente">
+</figure>
+
+<ul>
+  <li><strong>Non voglio essere informato sulle modifiche che ho fatto io stesso</strong> &ndash; non riceverai notifiche sulle modifiche fatte da te.</li>
+  <li><strong>Non voglio essere informato sulle attivit&agrave; chiuse</strong> &ndash; se un'attivit&agrave; &egrave; chiusa e viene aggiornata, non ne sarai informato se selezioni questa casella.</li>
+  <li><strong>Non notificare a nessuno gli aggiornamenti fatti da me</strong> &ndash; se fai aggiornamenti, nessuno ne ricever&agrave; notifica.</li>
+</ul>
+
+<h2 id="casi-limite">Casi limite</h2>
+<ul>
+  <li>Crei un modello con una relazione &laquo;segue&raquo; tra 2 attivit&agrave; con 0 giorni di ritardo tra loro. La prima attivit&agrave; finisce di venerd&igrave;, quindi la successiva inizia nel giorno lavorativo seguente &ndash; luned&igrave;. Ora vuoi creare un nuovo progetto da questo modello e, a causa di una diversa sequenza temporale, la prima attivit&agrave; finisce di marted&igrave;. Ora la seconda attivit&agrave; dovrebbe iniziare di nuovo nel giorno lavorativo successivo &ndash; mercoled&igrave; &ndash; ma inizia invece venerd&igrave; a causa del weekend che era tra le due attivit&agrave; nel modello. Purtroppo non esiste un algoritmo in grado di determinare se il ritardo originale fosse causato dal weekend, e quindi di correggerlo creando il nuovo progetto.</li>
+  <li>Se &egrave; attivata l'opzione &laquo;Ha un menu personalizzato?&raquo; e vuoi attivare o disattivare un modulo nel progetto, prima deseleziona il menu personalizzato, imposta i moduli desiderati e salva. Alla fine puoi riattivare il menu personalizzato.</li>
+  <li>Se sulla bacheca del progetto vengono aggiunti widget del progetto (come Notizie, Documenti, Gantt, Kanban&hellip;) tramite il pulsante &laquo;Personalizza&raquo; e un membro del progetto li disattiva nelle impostazioni dei widget del progetto, questi widget scompaiono dalla bacheca o non mostrano alcun dato.</li>
+  <li>Quando le date di inizio dei progetti vengono calcolate dalle attivit&agrave; (impostabile in Amministrazione &gt;&gt; Impostazioni &gt;&gt; Progetto &ndash; seleziona la casella &laquo;Calcola data di inizio dalle attivit&agrave;&raquo;)&hellip; allora la data di inizio dei modelli di progetto esistenti &egrave; definita cos&igrave;:
+    <ol class="steps">
+      <li>dalla data di inizio pi&ugrave; precoce di un'attivit&agrave; nel modello</li>
+      <li>dalla data di inizio pi&ugrave; precoce di qualsiasi attivit&agrave; in una milestone condivisa tra tutti i progetti</li>
+    </ol>
+  </li>
+</ul>
+
+<div class="note">
+  <strong>Esempio:</strong> hai un modello di progetto che contiene attivit&agrave; dal 1&deg; al 31 maggio. Pensi che la data di inizio calcolata del modello sia il 1&deg; maggio. Tuttavia l'applicazione contiene una milestone condivisa per tutti i progetti, che include un'attivit&agrave; in un altro progetto con data di inizio 1&deg; gennaio. Quindi questa &egrave; la vera data di inizio del modello. Creando un progetto reale da questo modello, imposti una nuova data di inizio e tutte le date vengono calcolate in base a essa.
+</div>
+
+<figure>
+  <img src="https://www.easy8.com/EasyRedmine/media/EasyProject/knowledge-base/project-management/project-template-2.jpg?format=webp&quality=80" alt="Esempio milestone condivisa">
+</figure>
+
+<p>In questo esempio, tutte le date del modello verranno spostate della differenza &laquo;11 maggio &ndash; 1&deg; gennaio&raquo; e non &laquo;11 maggio &ndash; 1&deg; maggio&raquo;, come ci si aspetterebbe. Per questo comportamento, ti preghiamo di non usare milestone condivise tra tutti i progetti se utilizzi i modelli di progetto in questo modo. Causerebbe uno spostamento drastico delle date delle attivit&agrave; del progetto creato.</p>
+
+<ul>
+  <li>Quando crei un modello di progetto, si consiglia vivamente che il modello non contenga assegnazioni di attivit&agrave; (cio&egrave; attivit&agrave; assegnate a utenti specifici). Se il modello contiene assegnazioni, queste attivit&agrave; verranno assegnate automaticamente agli utenti nel modulo Risorse dei progetti reali. Ci&ograve; pu&ograve; causare sovraccarico degli utenti e anche problemi nella visualizzazione corretta del carico giornaliero di tali utenti in Gestione delle risorse.</li>
+  <li>Se un progetto viene creato come copia di un progetto esistente, incluse attivit&agrave; collegate a milestone appartenenti a quel progetto (o condivise con esso), il nuovo progetto riceve una copia identica delle milestone, ma i collegamenti tra attivit&agrave; e milestone non possono essere copiati e devono quindi essere ricreati manualmente.</li>
+</ul>
+
+<div class="source">
+  Tradotto dalla documentazione ceca di Easy8: <a href="https://www.easy8.com/cs/dokumentace/clanek/sprava-projektu" target="_blank" rel="noopener">easy8.com/cs/dokumentace/clanek/sprava-projektu</a> &middot; traduzione di prova, dicembre 2026. Gli screenshot sono gli originali di Easy8 (non tradotti).
+</div>
+
+</article>
+</main>
+</div>
+</body>
+</html>
